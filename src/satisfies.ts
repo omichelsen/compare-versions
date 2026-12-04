@@ -37,8 +37,23 @@ export const satisfies = (version: string, range: string): boolean => {
   const op = m ? m[1] : '=';
 
   // if gt/lt/eq then operator compare
-  if (op !== '^' && op !== '~')
+  if (op !== '^' && op !== '~') {
+    // A partial version after a comparator is an X-range: ">1" means ">=2.0.0"
+    if (op !== '=') {
+      const [major, minor, patch] = validateAndParse(range);
+      const isPartial = (s?: string) => s === undefined || /^[x*]$/i.test(s);
+      if (isPartial(minor) || isPartial(patch)) {
+        const fixed = isPartial(minor) ? [major] : [major, minor];
+        const floor = [...fixed, '0', '0'].slice(0, 3).join('.');
+        fixed[fixed.length - 1] = String(Number(fixed[fixed.length - 1]) + 1);
+        const next = [...fixed, '0', '0'].slice(0, 3).join('.');
+        if (op === '>') return compare(version, next, '>=');
+        if (op === '<=') return compare(version, `${next}-0`, '<');
+        return compare(version, floor, op as CompareOperator);
+      }
+    }
     return compare(version, range, op as CompareOperator);
+  }
 
   // else range of either "~" or "^" is assumed
   const [v1, v2, v3, , vp] = validateAndParse(version);

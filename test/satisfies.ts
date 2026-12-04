@@ -160,6 +160,31 @@ describe('satisfies versions', () => {
     ]);
   });
 
+  describe('partial versions in comparators - https://docs.npmjs.com/cli/v6/using-npm/semver#x-ranges-12x-1x-12-', () => {
+    runTests([
+      ['1.5.0', '<=1', true],
+      ['2.0.0', '<=1', false],
+      ['1.2.9', '<=1.2', true],
+      ['1.3.0', '<=1.2', false],
+      ['1.0.5', '>1', false],
+      ['2.0.0', '>1', true],
+      ['1.2.5', '>1.2', false],
+      ['1.3.0', '>1.2', true],
+      ['1.9.9', '<=1.x', true],
+      ['2.0.0-0', '<=1.x', false],
+      ['1.5.0-rc.1', '>=1', true],
+      ['1.5.0-rc.1', '<1', false],
+      ['1.0.0', '>=1', true],
+      ['0.9.9', '>=1', false],
+      ['1.0.0', '<1', false],
+      ['0.9.9', '<1', true],
+      ['2.3.5', '1.2.3 - 2.3', true],
+      ['2.4.0', '1.2.3 - 2.3', false],
+      ['2.9.9', '1 - 2', true],
+      ['3.0.0', '1 - 2', false],
+    ]);
+  });
+
   describe('malformed input - https://docs.npmjs.com/cli/v6/using-npm/semver#hyphen-ranges-xyz---abc', () => {
     runTests([
       ['1.2.3', '> 1.2.3', false],
