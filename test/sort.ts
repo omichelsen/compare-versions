@@ -44,4 +44,15 @@ describe('sort versions', function () {
       '1.0.1',
     ]);
   });
+
+  it('should sort pre-release x the same in any input order', function () {
+    const versions = ['1.0.0-x', '1.0.0-alpha', '1.0.0-beta', '1.0.0-y'];
+    const expected = ['1.0.0-alpha', '1.0.0-beta', '1.0.0-x', '1.0.0-y'];
+
+    assert.deepEqual(versions.slice().sort(compareVersions), expected);
+    assert.deepEqual(
+      versions.slice().reverse().sort(compareVersions),
+      expected
+    );
+  });
 });

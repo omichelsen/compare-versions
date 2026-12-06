@@ -49,7 +49,8 @@ export const satisfies = (version: string, range: string): boolean => {
   // Prerelease candidates must match the range's prerelease core.
   if (rp && vp) {
     if (compareSegments(v, r) !== 0) return false;
-    if (compareSegments(vp.split('.'), rp.split('.')) === -1) return false;
+    if (compareSegments(vp.split('.'), rp.split('.'), false) === -1)
+      return false;
   }
 
   // first non-zero number

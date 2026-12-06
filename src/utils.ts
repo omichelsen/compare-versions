@@ -30,8 +30,8 @@ const tryParse = (v: string) => {
 const forceType = (a: string | number, b: string | number) =>
   typeof a !== typeof b ? [String(a), String(b)] : [a, b];
 
-const compareStrings = (a: string, b: string) => {
-  if (isWildcard(a) || isWildcard(b)) return 0;
+const compareStrings = (a: string, b: string, wildcards: boolean) => {
+  if (wildcards && (isWildcard(a) || isWildcard(b))) return 0;
   const [ap, bp] = forceType(tryParse(a), tryParse(b));
   if (ap > bp) return 1;
   if (ap < bp) return -1;
@@ -40,10 +40,11 @@ const compareStrings = (a: string, b: string) => {
 
 export const compareSegments = (
   a: string | string[] | RegExpMatchArray,
-  b: string | string[] | RegExpMatchArray
+  b: string | string[] | RegExpMatchArray,
+  wildcards = true
 ) => {
   for (let i = 0; i < Math.max(a.length, b.length); i++) {
-    const r = compareStrings(a[i] || '0', b[i] || '0');
+    const r = compareStrings(a[i] || '0', b[i] || '0', wildcards);
     if (r !== 0) return r;
   }
   return 0;
