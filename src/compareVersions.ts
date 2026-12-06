@@ -28,7 +28,7 @@ export const compareVersions = (v1: string, v2: string) => {
     // higher precedence than a smaller set, if all of the preceding
     // identifiers are equal.
     for (let i = 0; i < Math.min(s1.length, s2.length); i++) {
-      const c = compareSegments([s1[i]], [s2[i]]);
+      const c = compareSegments([s1[i]], [s2[i]], false);
       if (c !== 0) return c;
     }
     return Math.sign(s1.length - s2.length);

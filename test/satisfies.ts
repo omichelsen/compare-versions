@@ -97,6 +97,16 @@ describe('satisfies versions', () => {
     ]);
   });
 
+  describe('x and X are not wildcards in pre-release identifiers - issue #87', () => {
+    runTests([
+      ['1.0.0-alpha', '^1.0.0-x', false],
+      ['1.0.0-y', '^1.0.0-x', true],
+      ['1.0.0-alpha.5', '~1.0.0-x.1', false],
+      ['1.0.0-x.2', '~1.0.0-x.1', true],
+      ['1.0.0-x', '>=1.0.0-y', false],
+    ]);
+  });
+
   describe('release versions in prerelease ranges - issue #85', () => {
     runTests([
       ['1.2.3', '^1.2.3-0', true],

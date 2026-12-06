@@ -94,6 +94,18 @@ describe('compare versions', () => {
     ]);
   });
 
+  describe('x and X are not wildcards in pre-release identifiers - issue #87', () => {
+    runTests([
+      ['1.0.0-alpha', '1.0.0-x', -1],
+      ['1.0.0-x', '1.0.0-z', -1],
+      ['1.0.0-X', '1.0.0-0', 1],
+      ['1.0.0-x', '1.0.0-X', 1],
+      ['1.0.0-alpha.beta', '1.0.0-x.7.z.92', -1],
+      ['1.0.0-x.1', '1.0.0-x.1', 0],
+      ['1.x.x-beta', '1.2.3-beta', 0],
+    ]);
+  });
+
   describe('ignore build metadata - https://semver.org/#spec-item-10', () => {
     runTests([
       ['1.4.0-build.3928', '1.4.0-build.3928+sha.a8d9d4f', 0],
