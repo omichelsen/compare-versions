@@ -32,6 +32,12 @@ export const satisfies = (version: string, range: string): boolean => {
       .every((r) => satisfies(version, r));
   }
 
+  // npm: `*`, `x`, `X` and the empty range accept any stable version
+  if (/^\s*[*xX]?\s*$/.test(range)) {
+    const [, , , , prerelease] = validateAndParse(version);
+    return !prerelease;
+  }
+
   // if no range operator then "="
   const m = range.match(/^([<>=~^]+)/);
   const op = m ? m[1] : '=';

@@ -10,6 +10,19 @@ describe('satisfies versions', () => {
     });
   };
 
+  describe('bare wildcard and empty ranges mean any stable version', () => {
+    runTests([
+      ['1.2.3', '*', true],
+      ['1.2.3', 'x', true],
+      ['1.2.3', 'X', true],
+      ['1.2.3', '', true],
+      ['1.2.3', '>=1.0.0 *', true],
+      ['0.1.0', '>=1.0.0 *', false],
+      ['2.0.0', '1.0.0 || *', true],
+      ['1.0.0-beta', '*', false],
+    ]);
+  });
+
   describe('tilde - https://docs.npmjs.com/cli/v6/using-npm/semver#tilde-ranges-123-12-1', () => {
     runTests([
       ['1.0.0', '~1.0.1', false],
