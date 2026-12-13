@@ -48,3 +48,26 @@ export const compareSegments = (
   }
   return 0;
 };
+
+const isNumeric = (s: string) => /^\d+$/.test(s);
+
+/**
+ * Compare two pre-release identifiers as defined in SemVer 2.0.0 section 11.4:
+ * numeric identifiers are compared numerically, alphanumeric identifiers are
+ * compared lexically in ASCII order, and numeric identifiers always have lower
+ * precedence than alphanumeric ones.
+ */
+export const comparePrereleaseIdentifiers = (a: string, b: string) => {
+  const aNum = isNumeric(a);
+  const bNum = isNumeric(b);
+  if (aNum && bNum) {
+    // compare as digit strings so that identifiers beyond Number.MAX_SAFE_INTEGER stay exact
+    const an = a.replace(/^0+(?=\d)/, '');
+    const bn = b.replace(/^0+(?=\d)/, '');
+    if (an.length !== bn.length) return an.length > bn.length ? 1 : -1;
+    return an > bn ? 1 : an < bn ? -1 : 0;
+  }
+  if (aNum) return -1;
+  if (bNum) return 1;
+  return a > b ? 1 : a < b ? -1 : 0;
+};

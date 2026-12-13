@@ -94,6 +94,24 @@ describe('compare versions', () => {
     ]);
   });
 
+  describe('pre-release identifier precedence - https://semver.org/#spec-item-11', () => {
+    runTests([
+      // alphanumeric identifiers are compared lexically, even with a leading digit
+      ['1.0.0-1a', '1.0.0-1b', -1],
+      ['1.0.0-1b', '1.0.0-1a', 1],
+      ['1.0.0-1abc', '1.0.0-1abd', -1],
+      ['1.0.0-0a', '1.0.0-0b', -1],
+      ['1.0.0-1a', '1.0.0-1a', 0],
+      ['1.0.0-rc.1a', '1.0.0-rc.1b', -1],
+      // numeric identifiers have lower precedence than alphanumeric ones
+      ['1.0.0-11', '1.0.0-10a', -1],
+      ['1.0.0-10a', '1.0.0-11', 1],
+      ['1.0.0-99', '1.0.0-1a', -1],
+      ['1.0.0-beta.99', '1.0.0-beta.1a', -1],
+      ['1.0.0-9a', '1.0.0-10a', 1],
+    ]);
+  });
+
   describe('ignore build metadata - https://semver.org/#spec-item-10', () => {
     runTests([
       ['1.4.0-build.3928', '1.4.0-build.3928+sha.a8d9d4f', 0],
