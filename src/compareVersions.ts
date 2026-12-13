@@ -1,4 +1,8 @@
-import { compareSegments, validateAndParse } from './utils.js';
+import {
+  compareSegments,
+  comparePrereleaseIdentifiers,
+  validateAndParse,
+} from './utils.js';
 
 /**
  * Compare [semver](https://semver.org/) version strings to find greater, equal or lesser.
@@ -28,7 +32,7 @@ export const compareVersions = (v1: string, v2: string) => {
     // higher precedence than a smaller set, if all of the preceding
     // identifiers are equal.
     for (let i = 0; i < Math.min(s1.length, s2.length); i++) {
-      const c = compareSegments([s1[i]], [s2[i]]);
+      const c = comparePrereleaseIdentifiers(s1[i], s2[i]);
       if (c !== 0) return c;
     }
     return Math.sign(s1.length - s2.length);
