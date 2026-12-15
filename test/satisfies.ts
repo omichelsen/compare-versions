@@ -94,6 +94,10 @@ describe('satisfies versions', () => {
       ['0.0.3-beta.2', '^0.0.3-beta', true],
       ['0.0.3-pr.2', '^0.0.3-beta', true],
       ['0.0.4', '^0.0.3-beta', false],
+      ['1.2.3-beta', '^1.2.3', false],
+      ['1.2.4-beta', '^1.2.3', false],
+      ['1.9.0-alpha', '^1.2.3', false],
+      ['1.2.4-beta', '~1.2.3', false],
     ]);
   });
 
