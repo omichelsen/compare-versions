@@ -46,6 +46,10 @@ export const satisfies = (version: string, range: string): boolean => {
   const v = [v1, v2, v3];
   const r = [r1, r2 ?? 'x', r3 ?? 'x'];
 
+  // Prerelease versions are excluded from ranges without a prerelease
+  // comparator, matching npm semver behaviour.
+  if (vp && !rp) return false;
+
   // Prerelease candidates must match the range's prerelease core.
   if (rp && vp) {
     if (compareSegments(v, r) !== 0) return false;
