@@ -16,7 +16,13 @@ import { CompareOperator, compareSegments, validateAndParse } from './utils.js';
  */
 export const satisfies = (version: string, range: string): boolean => {
   // clean input
-  range = range.replace(/([><=]+)\s+/g, '$1');
+  range = range.trim().replace(/([><=]+)\s+/g, '$1');
+
+  // a bare wildcard or empty range matches any stable version (npm semantics)
+  if (range === '' || range === '*' || range === 'x' || range === 'X') {
+    const [, , , , prerelease] = validateAndParse(version);
+    return !prerelease;
+  }
 
   // handle multiple comparators
   if (range.includes('||')) {

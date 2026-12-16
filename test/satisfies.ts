@@ -81,6 +81,14 @@ describe('satisfies versions', () => {
     ['2.0.0', '<2.x.x', false],
     ['2.0.0', '<=2.x.x', true],
     ['2.0.0', '>2.x.x', false],
+    ['1.2.3', '*', true],
+    ['1.2.3', 'x', true],
+    ['1.2.3', 'X', true],
+    ['1.2.3', '', true],
+    ['1.2.3', '>=1.0.0 *', true],
+    ['0.9.0', '>=1.0.0 *', false],
+    ['1.0.0-beta', '*', false],
+    ['1.0.0-beta', '', false],
   ]);
 
   describe('pre-release versions - https://semver.org/#spec-item-9', () => {
