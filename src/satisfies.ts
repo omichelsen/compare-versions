@@ -56,8 +56,8 @@ export const satisfies = (version: string, range: string): boolean => {
   const nonZero = r.findIndex((v) => v !== '0') + 1;
 
   // pointer to where segments can be >=
-  // An all-zero prerelease caret range still fixes the patch segment.
-  const i = op === '~' ? 2 : nonZero || (rp ? 3 : 1);
+  // An all-zero caret range fixes all three segments.
+  const i = op === '~' ? 2 : nonZero || r.length;
 
   // before pointer must be equal
   if (compareSegments(v.slice(0, i), r.slice(0, i)) !== 0) return false;
